@@ -1,6 +1,7 @@
 package idworker
 
 import (
+	"context"
 	"fmt"
 	"github.com/erans/gosnowflake/snowflake"
 	"sync"
@@ -53,19 +54,19 @@ func tillNextMillis(ts uint64) uint64 {
 	return i
 }
 
-func (worker *IdWorker) GetWorkerId() (int64, error) {
+func (worker *IdWorker) GetWorkerId(ctx context.Context) (int64, error) {
 	return int64(worker.workerId), nil
 }
 
-func (worker *IdWorker) GetDatacenterId() (int64, error) {
+func (worker *IdWorker) GetDatacenterId(ctx context.Context) (int64, error) {
 	return int64(worker.datacenterId), nil
 }
 
-func (worker *IdWorker) GetTimestamp() (int64, error) {
+func (worker *IdWorker) GetTimestamp(ctx context.Context) (int64, error) {
 	return int64(time.Now().UnixNano() / nano), nil
 }
 
-func (worker *IdWorker) GetId(useragent string) (r int64, err error) {
+func (worker *IdWorker) GetId(ctx context.Context, useragent string) (r int64, err error) {
 	id, err := worker.Next()
 	return int64(id), err
 }

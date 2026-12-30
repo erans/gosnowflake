@@ -17,7 +17,7 @@ curl http://localhost:8080/api/snowflake
     - No support for TLS
 
 ## Build
-Just grab it and run ```go build```. I've built and tested it with Go 1.2 on Linux and Mac.
+Just grab it and run ```go build``` (or ```make```). Requires Go 1.27 or newer; dependencies are managed with Go modules.
 
 ## Benefits over other implementations
 - No dependency on any runtime, just deploy the executable and run it.

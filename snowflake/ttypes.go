@@ -5,7 +5,7 @@ package snowflake
 
 import (
 	"fmt"
-	"git.apache.org/thrift.git/lib/go/thrift"
+	"github.com/apache/thrift/lib/go/thrift"
 	"math"
 )
 
@@ -58,7 +58,7 @@ func (p *InvalidSystemClock) Read(iprot thrift.TProtocol) error {
 
 func (p *InvalidSystemClock) readField1(iprot thrift.TProtocol) error {
 	if v, err := iprot.ReadString(); err != nil {
-		return fmt.Errorf("error reading field 1: %s")
+		return fmt.Errorf("error reading field 1: %s", err)
 	} else {
 		p.Message = v
 	}
@@ -73,10 +73,10 @@ func (p *InvalidSystemClock) Write(oprot thrift.TProtocol) error {
 		return err
 	}
 	if err := oprot.WriteFieldStop(); err != nil {
-		return fmt.Errorf("%T write field stop error: %s", err)
+		return fmt.Errorf("%T write field stop error: %s", p, err)
 	}
 	if err := oprot.WriteStructEnd(); err != nil {
-		return fmt.Errorf("%T write struct stop error: %s", err)
+		return fmt.Errorf("%T write struct stop error: %s", p, err)
 	}
 	return nil
 }
@@ -86,7 +86,7 @@ func (p *InvalidSystemClock) writeField1(oprot thrift.TProtocol) (err error) {
 		return fmt.Errorf("%T write field begin error 1:message: %s", p, err)
 	}
 	if err := oprot.WriteString(string(p.Message)); err != nil {
-		return fmt.Errorf("%T.message (1) field write error: %s", p)
+		return fmt.Errorf("%T.message (1) field write error: %s", p, err)
 	}
 	if err := oprot.WriteFieldEnd(); err != nil {
 		return fmt.Errorf("%T write field end error 1:message: %s", p, err)
@@ -143,7 +143,7 @@ func (p *InvalidUserAgentError) Read(iprot thrift.TProtocol) error {
 
 func (p *InvalidUserAgentError) readField1(iprot thrift.TProtocol) error {
 	if v, err := iprot.ReadString(); err != nil {
-		return fmt.Errorf("error reading field 1: %s")
+		return fmt.Errorf("error reading field 1: %s", err)
 	} else {
 		p.Message = v
 	}
@@ -158,10 +158,10 @@ func (p *InvalidUserAgentError) Write(oprot thrift.TProtocol) error {
 		return err
 	}
 	if err := oprot.WriteFieldStop(); err != nil {
-		return fmt.Errorf("%T write field stop error: %s", err)
+		return fmt.Errorf("%T write field stop error: %s", p, err)
 	}
 	if err := oprot.WriteStructEnd(); err != nil {
-		return fmt.Errorf("%T write struct stop error: %s", err)
+		return fmt.Errorf("%T write struct stop error: %s", p, err)
 	}
 	return nil
 }
@@ -171,7 +171,7 @@ func (p *InvalidUserAgentError) writeField1(oprot thrift.TProtocol) (err error) 
 		return fmt.Errorf("%T write field begin error 1:message: %s", p, err)
 	}
 	if err := oprot.WriteString(string(p.Message)); err != nil {
-		return fmt.Errorf("%T.message (1) field write error: %s", p)
+		return fmt.Errorf("%T.message (1) field write error: %s", p, err)
 	}
 	if err := oprot.WriteFieldEnd(); err != nil {
 		return fmt.Errorf("%T write field end error 1:message: %s", p, err)
@@ -238,7 +238,7 @@ func (p *AuditLogEntry) Read(iprot thrift.TProtocol) error {
 
 func (p *AuditLogEntry) readField1(iprot thrift.TProtocol) error {
 	if v, err := iprot.ReadI64(); err != nil {
-		return fmt.Errorf("error reading field 1: %s")
+		return fmt.Errorf("error reading field 1: %s", err)
 	} else {
 		p.Id = v
 	}
@@ -247,7 +247,7 @@ func (p *AuditLogEntry) readField1(iprot thrift.TProtocol) error {
 
 func (p *AuditLogEntry) readField2(iprot thrift.TProtocol) error {
 	if v, err := iprot.ReadString(); err != nil {
-		return fmt.Errorf("error reading field 2: %s")
+		return fmt.Errorf("error reading field 2: %s", err)
 	} else {
 		p.Useragent = v
 	}
@@ -256,7 +256,7 @@ func (p *AuditLogEntry) readField2(iprot thrift.TProtocol) error {
 
 func (p *AuditLogEntry) readField3(iprot thrift.TProtocol) error {
 	if v, err := iprot.ReadI64(); err != nil {
-		return fmt.Errorf("error reading field 3: %s")
+		return fmt.Errorf("error reading field 3: %s", err)
 	} else {
 		p.Tag = v
 	}
@@ -277,10 +277,10 @@ func (p *AuditLogEntry) Write(oprot thrift.TProtocol) error {
 		return err
 	}
 	if err := oprot.WriteFieldStop(); err != nil {
-		return fmt.Errorf("%T write field stop error: %s", err)
+		return fmt.Errorf("%T write field stop error: %s", p, err)
 	}
 	if err := oprot.WriteStructEnd(); err != nil {
-		return fmt.Errorf("%T write struct stop error: %s", err)
+		return fmt.Errorf("%T write struct stop error: %s", p, err)
 	}
 	return nil
 }
@@ -290,7 +290,7 @@ func (p *AuditLogEntry) writeField1(oprot thrift.TProtocol) (err error) {
 		return fmt.Errorf("%T write field begin error 1:id: %s", p, err)
 	}
 	if err := oprot.WriteI64(int64(p.Id)); err != nil {
-		return fmt.Errorf("%T.id (1) field write error: %s", p)
+		return fmt.Errorf("%T.id (1) field write error: %s", p, err)
 	}
 	if err := oprot.WriteFieldEnd(); err != nil {
 		return fmt.Errorf("%T write field end error 1:id: %s", p, err)
@@ -303,7 +303,7 @@ func (p *AuditLogEntry) writeField2(oprot thrift.TProtocol) (err error) {
 		return fmt.Errorf("%T write field begin error 2:useragent: %s", p, err)
 	}
 	if err := oprot.WriteString(string(p.Useragent)); err != nil {
-		return fmt.Errorf("%T.useragent (2) field write error: %s", p)
+		return fmt.Errorf("%T.useragent (2) field write error: %s", p, err)
 	}
 	if err := oprot.WriteFieldEnd(); err != nil {
 		return fmt.Errorf("%T write field end error 2:useragent: %s", p, err)
@@ -316,7 +316,7 @@ func (p *AuditLogEntry) writeField3(oprot thrift.TProtocol) (err error) {
 		return fmt.Errorf("%T write field begin error 3:tag: %s", p, err)
 	}
 	if err := oprot.WriteI64(int64(p.Tag)); err != nil {
-		return fmt.Errorf("%T.tag (3) field write error: %s", p)
+		return fmt.Errorf("%T.tag (3) field write error: %s", p, err)
 	}
 	if err := oprot.WriteFieldEnd(); err != nil {
 		return fmt.Errorf("%T write field end error 3:tag: %s", p, err)

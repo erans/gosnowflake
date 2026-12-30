@@ -4,14 +4,15 @@
 package main
 
 import (
+	"context"
 	"flag"
 	"fmt"
-	"git.apache.org/thrift.git/lib/go/thrift"
+	"github.com/apache/thrift/lib/go/thrift"
+	"github.com/erans/gosnowflake/snowflake"
 	"math"
 	"net"
 	"net/url"
 	"os"
-	"snowflake"
 	"strconv"
 	"strings"
 )
@@ -123,7 +124,7 @@ func main() {
 			fmt.Fprintln(os.Stderr, "GetWorkerId requires 0 args")
 			flag.Usage()
 		}
-		fmt.Print(client.GetWorkerId())
+		fmt.Print(client.GetWorkerId(context.Background()))
 		fmt.Print("\n")
 		break
 	case "get_timestamp":
@@ -131,7 +132,7 @@ func main() {
 			fmt.Fprintln(os.Stderr, "GetTimestamp requires 0 args")
 			flag.Usage()
 		}
-		fmt.Print(client.GetTimestamp())
+		fmt.Print(client.GetTimestamp(context.Background()))
 		fmt.Print("\n")
 		break
 	case "get_id":
@@ -141,7 +142,7 @@ func main() {
 		}
 		argvalue0 := flag.Arg(1)
 		value0 := argvalue0
-		fmt.Print(client.GetId(value0))
+		fmt.Print(client.GetId(context.Background(), value0))
 		fmt.Print("\n")
 		break
 	case "get_datacenter_id":
@@ -149,7 +150,7 @@ func main() {
 			fmt.Fprintln(os.Stderr, "GetDatacenterId requires 0 args")
 			flag.Usage()
 		}
-		fmt.Print(client.GetDatacenterId())
+		fmt.Print(client.GetDatacenterId(context.Background()))
 		fmt.Print("\n")
 		break
 	case "":
