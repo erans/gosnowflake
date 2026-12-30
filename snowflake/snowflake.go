@@ -4,8 +4,9 @@
 package snowflake
 
 import (
+	"context"
 	"fmt"
-	"git.apache.org/thrift.git/lib/go/thrift"
+	"github.com/apache/thrift/lib/go/thrift"
 	"math"
 )
 
@@ -15,12 +16,12 @@ var _ = thrift.ZERO
 var _ = fmt.Printf
 
 type Snowflake interface {
-	GetWorkerId() (r int64, err error)
-	GetTimestamp() (r int64, err error)
+	GetWorkerId(ctx context.Context) (r int64, err error)
+	GetTimestamp(ctx context.Context) (r int64, err error)
 	// Parameters:
 	//  - Useragent
-	GetId(useragent string) (r int64, err error)
-	GetDatacenterId() (r int64, err error)
+	GetId(ctx context.Context, useragent string) (r int64, err error)
+	GetDatacenterId(ctx context.Context) (r int64, err error)
 }
 
 type SnowflakeClient struct {
@@ -49,14 +50,14 @@ func NewSnowflakeClientProtocol(t thrift.TTransport, iprot thrift.TProtocol, opr
 	}
 }
 
-func (p *SnowflakeClient) GetWorkerId() (r int64, err error) {
-	if err = p.sendGetWorkerId(); err != nil {
+func (p *SnowflakeClient) GetWorkerId(ctx context.Context) (r int64, err error) {
+	if err = p.sendGetWorkerId(ctx); err != nil {
 		return
 	}
-	return p.recvGetWorkerId()
+	return p.recvGetWorkerId(ctx)
 }
 
-func (p *SnowflakeClient) sendGetWorkerId() (err error) {
+func (p *SnowflakeClient) sendGetWorkerId(ctx context.Context) (err error) {
 	oprot := p.OutputProtocol
 	if oprot == nil {
 		oprot = p.ProtocolFactory.GetProtocol(p.Transport)
@@ -67,11 +68,11 @@ func (p *SnowflakeClient) sendGetWorkerId() (err error) {
 	args0 := NewGetWorkerIdArgs()
 	err = args0.Write(oprot)
 	oprot.WriteMessageEnd()
-	oprot.Flush()
+	oprot.Flush(ctx)
 	return
 }
 
-func (p *SnowflakeClient) recvGetWorkerId() (value int64, err error) {
+func (p *SnowflakeClient) recvGetWorkerId(ctx context.Context) (value int64, err error) {
 	iprot := p.InputProtocol
 	if iprot == nil {
 		iprot = p.ProtocolFactory.GetProtocol(p.Transport)
@@ -83,15 +84,14 @@ func (p *SnowflakeClient) recvGetWorkerId() (value int64, err error) {
 	}
 	if mTypeId == thrift.EXCEPTION {
 		error2 := thrift.NewTApplicationException(thrift.UNKNOWN_APPLICATION_EXCEPTION, "Unknown Exception")
-		var error3 error
-		error3, err = error2.Read(iprot)
+		err = error2.Read(iprot)
 		if err != nil {
 			return
 		}
 		if err = iprot.ReadMessageEnd(); err != nil {
 			return
 		}
-		err = error3
+		err = error2
 		return
 	}
 	if p.SeqId != seqId {
@@ -105,14 +105,14 @@ func (p *SnowflakeClient) recvGetWorkerId() (value int64, err error) {
 	return
 }
 
-func (p *SnowflakeClient) GetTimestamp() (r int64, err error) {
-	if err = p.sendGetTimestamp(); err != nil {
+func (p *SnowflakeClient) GetTimestamp(ctx context.Context) (r int64, err error) {
+	if err = p.sendGetTimestamp(ctx); err != nil {
 		return
 	}
-	return p.recvGetTimestamp()
+	return p.recvGetTimestamp(ctx)
 }
 
-func (p *SnowflakeClient) sendGetTimestamp() (err error) {
+func (p *SnowflakeClient) sendGetTimestamp(ctx context.Context) (err error) {
 	oprot := p.OutputProtocol
 	if oprot == nil {
 		oprot = p.ProtocolFactory.GetProtocol(p.Transport)
@@ -123,11 +123,11 @@ func (p *SnowflakeClient) sendGetTimestamp() (err error) {
 	args4 := NewGetTimestampArgs()
 	err = args4.Write(oprot)
 	oprot.WriteMessageEnd()
-	oprot.Flush()
+	oprot.Flush(ctx)
 	return
 }
 
-func (p *SnowflakeClient) recvGetTimestamp() (value int64, err error) {
+func (p *SnowflakeClient) recvGetTimestamp(ctx context.Context) (value int64, err error) {
 	iprot := p.InputProtocol
 	if iprot == nil {
 		iprot = p.ProtocolFactory.GetProtocol(p.Transport)
@@ -139,15 +139,14 @@ func (p *SnowflakeClient) recvGetTimestamp() (value int64, err error) {
 	}
 	if mTypeId == thrift.EXCEPTION {
 		error6 := thrift.NewTApplicationException(thrift.UNKNOWN_APPLICATION_EXCEPTION, "Unknown Exception")
-		var error7 error
-		error7, err = error6.Read(iprot)
+		err = error6.Read(iprot)
 		if err != nil {
 			return
 		}
 		if err = iprot.ReadMessageEnd(); err != nil {
 			return
 		}
-		err = error7
+		err = error6
 		return
 	}
 	if p.SeqId != seqId {
@@ -162,15 +161,15 @@ func (p *SnowflakeClient) recvGetTimestamp() (value int64, err error) {
 }
 
 // Parameters:
-//  - Useragent
-func (p *SnowflakeClient) GetId(useragent string) (r int64, err error) {
-	if err = p.sendGetId(useragent); err != nil {
+//   - Useragent
+func (p *SnowflakeClient) GetId(ctx context.Context, useragent string) (r int64, err error) {
+	if err = p.sendGetId(ctx, useragent); err != nil {
 		return
 	}
-	return p.recvGetId()
+	return p.recvGetId(ctx)
 }
 
-func (p *SnowflakeClient) sendGetId(useragent string) (err error) {
+func (p *SnowflakeClient) sendGetId(ctx context.Context, useragent string) (err error) {
 	oprot := p.OutputProtocol
 	if oprot == nil {
 		oprot = p.ProtocolFactory.GetProtocol(p.Transport)
@@ -182,11 +181,11 @@ func (p *SnowflakeClient) sendGetId(useragent string) (err error) {
 	args8.Useragent = useragent
 	err = args8.Write(oprot)
 	oprot.WriteMessageEnd()
-	oprot.Flush()
+	oprot.Flush(ctx)
 	return
 }
 
-func (p *SnowflakeClient) recvGetId() (value int64, err error) {
+func (p *SnowflakeClient) recvGetId(ctx context.Context) (value int64, err error) {
 	iprot := p.InputProtocol
 	if iprot == nil {
 		iprot = p.ProtocolFactory.GetProtocol(p.Transport)
@@ -198,15 +197,14 @@ func (p *SnowflakeClient) recvGetId() (value int64, err error) {
 	}
 	if mTypeId == thrift.EXCEPTION {
 		error10 := thrift.NewTApplicationException(thrift.UNKNOWN_APPLICATION_EXCEPTION, "Unknown Exception")
-		var error11 error
-		error11, err = error10.Read(iprot)
+		err = error10.Read(iprot)
 		if err != nil {
 			return
 		}
 		if err = iprot.ReadMessageEnd(); err != nil {
 			return
 		}
-		err = error11
+		err = error10
 		return
 	}
 	if p.SeqId != seqId {
@@ -220,14 +218,14 @@ func (p *SnowflakeClient) recvGetId() (value int64, err error) {
 	return
 }
 
-func (p *SnowflakeClient) GetDatacenterId() (r int64, err error) {
-	if err = p.sendGetDatacenterId(); err != nil {
+func (p *SnowflakeClient) GetDatacenterId(ctx context.Context) (r int64, err error) {
+	if err = p.sendGetDatacenterId(ctx); err != nil {
 		return
 	}
-	return p.recvGetDatacenterId()
+	return p.recvGetDatacenterId(ctx)
 }
 
-func (p *SnowflakeClient) sendGetDatacenterId() (err error) {
+func (p *SnowflakeClient) sendGetDatacenterId(ctx context.Context) (err error) {
 	oprot := p.OutputProtocol
 	if oprot == nil {
 		oprot = p.ProtocolFactory.GetProtocol(p.Transport)
@@ -238,11 +236,11 @@ func (p *SnowflakeClient) sendGetDatacenterId() (err error) {
 	args12 := NewGetDatacenterIdArgs()
 	err = args12.Write(oprot)
 	oprot.WriteMessageEnd()
-	oprot.Flush()
+	oprot.Flush(ctx)
 	return
 }
 
-func (p *SnowflakeClient) recvGetDatacenterId() (value int64, err error) {
+func (p *SnowflakeClient) recvGetDatacenterId(ctx context.Context) (value int64, err error) {
 	iprot := p.InputProtocol
 	if iprot == nil {
 		iprot = p.ProtocolFactory.GetProtocol(p.Transport)
@@ -254,15 +252,14 @@ func (p *SnowflakeClient) recvGetDatacenterId() (value int64, err error) {
 	}
 	if mTypeId == thrift.EXCEPTION {
 		error14 := thrift.NewTApplicationException(thrift.UNKNOWN_APPLICATION_EXCEPTION, "Unknown Exception")
-		var error15 error
-		error15, err = error14.Read(iprot)
+		err = error14.Read(iprot)
 		if err != nil {
 			return
 		}
 		if err = iprot.ReadMessageEnd(); err != nil {
 			return
 		}
-		err = error15
+		err = error14
 		return
 	}
 	if p.SeqId != seqId {
@@ -304,13 +301,13 @@ func NewSnowflakeProcessor(handler Snowflake) *SnowflakeProcessor {
 	return self16
 }
 
-func (p *SnowflakeProcessor) Process(iprot, oprot thrift.TProtocol) (success bool, err thrift.TException) {
+func (p *SnowflakeProcessor) Process(ctx context.Context, iprot, oprot thrift.TProtocol) (success bool, err thrift.TException) {
 	name, _, seqId, err := iprot.ReadMessageBegin()
 	if err != nil {
 		return false, err
 	}
 	if processor, ok := p.GetProcessorFunction(name); ok {
-		return processor.Process(seqId, iprot, oprot)
+		return processor.Process(ctx, seqId, iprot, oprot)
 	}
 	iprot.Skip(thrift.STRUCT)
 	iprot.ReadMessageEnd()
@@ -318,7 +315,7 @@ func (p *SnowflakeProcessor) Process(iprot, oprot thrift.TProtocol) (success boo
 	oprot.WriteMessageBegin(name, thrift.EXCEPTION, seqId)
 	x17.Write(oprot)
 	oprot.WriteMessageEnd()
-	oprot.Flush()
+	oprot.Flush(ctx)
 	return false, x17
 
 }
@@ -327,7 +324,7 @@ type snowflakeProcessorGetWorkerId struct {
 	handler Snowflake
 }
 
-func (p *snowflakeProcessorGetWorkerId) Process(seqId int32, iprot, oprot thrift.TProtocol) (success bool, err thrift.TException) {
+func (p *snowflakeProcessorGetWorkerId) Process(ctx context.Context, seqId int32, iprot, oprot thrift.TProtocol) (success bool, err thrift.TException) {
 	args := NewGetWorkerIdArgs()
 	if err = args.Read(iprot); err != nil {
 		iprot.ReadMessageEnd()
@@ -335,17 +332,17 @@ func (p *snowflakeProcessorGetWorkerId) Process(seqId int32, iprot, oprot thrift
 		oprot.WriteMessageBegin("get_worker_id", thrift.EXCEPTION, seqId)
 		x.Write(oprot)
 		oprot.WriteMessageEnd()
-		oprot.Flush()
+		oprot.Flush(ctx)
 		return
 	}
 	iprot.ReadMessageEnd()
 	result := NewGetWorkerIdResult()
-	if result.Success, err = p.handler.GetWorkerId(); err != nil {
+	if result.Success, err = p.handler.GetWorkerId(ctx); err != nil {
 		x := thrift.NewTApplicationException(thrift.INTERNAL_ERROR, "Internal error processing get_worker_id: "+err.Error())
 		oprot.WriteMessageBegin("get_worker_id", thrift.EXCEPTION, seqId)
 		x.Write(oprot)
 		oprot.WriteMessageEnd()
-		oprot.Flush()
+		oprot.Flush(ctx)
 		return
 	}
 	if err2 := oprot.WriteMessageBegin("get_worker_id", thrift.REPLY, seqId); err2 != nil {
@@ -357,7 +354,7 @@ func (p *snowflakeProcessorGetWorkerId) Process(seqId int32, iprot, oprot thrift
 	if err2 := oprot.WriteMessageEnd(); err == nil && err2 != nil {
 		err = err2
 	}
-	if err2 := oprot.Flush(); err == nil && err2 != nil {
+	if err2 := oprot.Flush(ctx); err == nil && err2 != nil {
 		err = err2
 	}
 	if err != nil {
@@ -370,7 +367,7 @@ type snowflakeProcessorGetTimestamp struct {
 	handler Snowflake
 }
 
-func (p *snowflakeProcessorGetTimestamp) Process(seqId int32, iprot, oprot thrift.TProtocol) (success bool, err thrift.TException) {
+func (p *snowflakeProcessorGetTimestamp) Process(ctx context.Context, seqId int32, iprot, oprot thrift.TProtocol) (success bool, err thrift.TException) {
 	args := NewGetTimestampArgs()
 	if err = args.Read(iprot); err != nil {
 		iprot.ReadMessageEnd()
@@ -378,17 +375,17 @@ func (p *snowflakeProcessorGetTimestamp) Process(seqId int32, iprot, oprot thrif
 		oprot.WriteMessageBegin("get_timestamp", thrift.EXCEPTION, seqId)
 		x.Write(oprot)
 		oprot.WriteMessageEnd()
-		oprot.Flush()
+		oprot.Flush(ctx)
 		return
 	}
 	iprot.ReadMessageEnd()
 	result := NewGetTimestampResult()
-	if result.Success, err = p.handler.GetTimestamp(); err != nil {
+	if result.Success, err = p.handler.GetTimestamp(ctx); err != nil {
 		x := thrift.NewTApplicationException(thrift.INTERNAL_ERROR, "Internal error processing get_timestamp: "+err.Error())
 		oprot.WriteMessageBegin("get_timestamp", thrift.EXCEPTION, seqId)
 		x.Write(oprot)
 		oprot.WriteMessageEnd()
-		oprot.Flush()
+		oprot.Flush(ctx)
 		return
 	}
 	if err2 := oprot.WriteMessageBegin("get_timestamp", thrift.REPLY, seqId); err2 != nil {
@@ -400,7 +397,7 @@ func (p *snowflakeProcessorGetTimestamp) Process(seqId int32, iprot, oprot thrif
 	if err2 := oprot.WriteMessageEnd(); err == nil && err2 != nil {
 		err = err2
 	}
-	if err2 := oprot.Flush(); err == nil && err2 != nil {
+	if err2 := oprot.Flush(ctx); err == nil && err2 != nil {
 		err = err2
 	}
 	if err != nil {
@@ -413,7 +410,7 @@ type snowflakeProcessorGetId struct {
 	handler Snowflake
 }
 
-func (p *snowflakeProcessorGetId) Process(seqId int32, iprot, oprot thrift.TProtocol) (success bool, err thrift.TException) {
+func (p *snowflakeProcessorGetId) Process(ctx context.Context, seqId int32, iprot, oprot thrift.TProtocol) (success bool, err thrift.TException) {
 	args := NewGetIdArgs()
 	if err = args.Read(iprot); err != nil {
 		iprot.ReadMessageEnd()
@@ -421,17 +418,17 @@ func (p *snowflakeProcessorGetId) Process(seqId int32, iprot, oprot thrift.TProt
 		oprot.WriteMessageBegin("get_id", thrift.EXCEPTION, seqId)
 		x.Write(oprot)
 		oprot.WriteMessageEnd()
-		oprot.Flush()
+		oprot.Flush(ctx)
 		return
 	}
 	iprot.ReadMessageEnd()
 	result := NewGetIdResult()
-	if result.Success, err = p.handler.GetId(args.Useragent); err != nil {
+	if result.Success, err = p.handler.GetId(ctx, args.Useragent); err != nil {
 		x := thrift.NewTApplicationException(thrift.INTERNAL_ERROR, "Internal error processing get_id: "+err.Error())
 		oprot.WriteMessageBegin("get_id", thrift.EXCEPTION, seqId)
 		x.Write(oprot)
 		oprot.WriteMessageEnd()
-		oprot.Flush()
+		oprot.Flush(ctx)
 		return
 	}
 	if err2 := oprot.WriteMessageBegin("get_id", thrift.REPLY, seqId); err2 != nil {
@@ -443,7 +440,7 @@ func (p *snowflakeProcessorGetId) Process(seqId int32, iprot, oprot thrift.TProt
 	if err2 := oprot.WriteMessageEnd(); err == nil && err2 != nil {
 		err = err2
 	}
-	if err2 := oprot.Flush(); err == nil && err2 != nil {
+	if err2 := oprot.Flush(ctx); err == nil && err2 != nil {
 		err = err2
 	}
 	if err != nil {
@@ -456,7 +453,7 @@ type snowflakeProcessorGetDatacenterId struct {
 	handler Snowflake
 }
 
-func (p *snowflakeProcessorGetDatacenterId) Process(seqId int32, iprot, oprot thrift.TProtocol) (success bool, err thrift.TException) {
+func (p *snowflakeProcessorGetDatacenterId) Process(ctx context.Context, seqId int32, iprot, oprot thrift.TProtocol) (success bool, err thrift.TException) {
 	args := NewGetDatacenterIdArgs()
 	if err = args.Read(iprot); err != nil {
 		iprot.ReadMessageEnd()
@@ -464,17 +461,17 @@ func (p *snowflakeProcessorGetDatacenterId) Process(seqId int32, iprot, oprot th
 		oprot.WriteMessageBegin("get_datacenter_id", thrift.EXCEPTION, seqId)
 		x.Write(oprot)
 		oprot.WriteMessageEnd()
-		oprot.Flush()
+		oprot.Flush(ctx)
 		return
 	}
 	iprot.ReadMessageEnd()
 	result := NewGetDatacenterIdResult()
-	if result.Success, err = p.handler.GetDatacenterId(); err != nil {
+	if result.Success, err = p.handler.GetDatacenterId(ctx); err != nil {
 		x := thrift.NewTApplicationException(thrift.INTERNAL_ERROR, "Internal error processing get_datacenter_id: "+err.Error())
 		oprot.WriteMessageBegin("get_datacenter_id", thrift.EXCEPTION, seqId)
 		x.Write(oprot)
 		oprot.WriteMessageEnd()
-		oprot.Flush()
+		oprot.Flush(ctx)
 		return
 	}
 	if err2 := oprot.WriteMessageBegin("get_datacenter_id", thrift.REPLY, seqId); err2 != nil {
@@ -486,7 +483,7 @@ func (p *snowflakeProcessorGetDatacenterId) Process(seqId int32, iprot, oprot th
 	if err2 := oprot.WriteMessageEnd(); err == nil && err2 != nil {
 		err = err2
 	}
-	if err2 := oprot.Flush(); err == nil && err2 != nil {
+	if err2 := oprot.Flush(ctx); err == nil && err2 != nil {
 		err = err2
 	}
 	if err != nil {
@@ -531,10 +528,10 @@ func (p *GetWorkerIdArgs) Write(oprot thrift.TProtocol) error {
 		return fmt.Errorf("%T write struct begin error: %s", p, err)
 	}
 	if err := oprot.WriteFieldStop(); err != nil {
-		return fmt.Errorf("%T write field stop error: %s", err)
+		return fmt.Errorf("%T write field stop error: %s", p, err)
 	}
 	if err := oprot.WriteStructEnd(); err != nil {
-		return fmt.Errorf("%T write struct stop error: %s", err)
+		return fmt.Errorf("%T write struct stop error: %s", p, err)
 	}
 	return nil
 }
@@ -588,7 +585,7 @@ func (p *GetWorkerIdResult) Read(iprot thrift.TProtocol) error {
 
 func (p *GetWorkerIdResult) readField0(iprot thrift.TProtocol) error {
 	if v, err := iprot.ReadI64(); err != nil {
-		return fmt.Errorf("error reading field 0: %s")
+		return fmt.Errorf("error reading field 0: %s", err)
 	} else {
 		p.Success = v
 	}
@@ -606,10 +603,10 @@ func (p *GetWorkerIdResult) Write(oprot thrift.TProtocol) error {
 		}
 	}
 	if err := oprot.WriteFieldStop(); err != nil {
-		return fmt.Errorf("%T write field stop error: %s", err)
+		return fmt.Errorf("%T write field stop error: %s", p, err)
 	}
 	if err := oprot.WriteStructEnd(); err != nil {
-		return fmt.Errorf("%T write struct stop error: %s", err)
+		return fmt.Errorf("%T write struct stop error: %s", p, err)
 	}
 	return nil
 }
@@ -619,7 +616,7 @@ func (p *GetWorkerIdResult) writeField0(oprot thrift.TProtocol) (err error) {
 		return fmt.Errorf("%T write field begin error 0:success: %s", p, err)
 	}
 	if err := oprot.WriteI64(int64(p.Success)); err != nil {
-		return fmt.Errorf("%T.success (0) field write error: %s", p)
+		return fmt.Errorf("%T.success (0) field write error: %s", p, err)
 	}
 	if err := oprot.WriteFieldEnd(); err != nil {
 		return fmt.Errorf("%T write field end error 0:success: %s", p, err)
@@ -668,10 +665,10 @@ func (p *GetTimestampArgs) Write(oprot thrift.TProtocol) error {
 		return fmt.Errorf("%T write struct begin error: %s", p, err)
 	}
 	if err := oprot.WriteFieldStop(); err != nil {
-		return fmt.Errorf("%T write field stop error: %s", err)
+		return fmt.Errorf("%T write field stop error: %s", p, err)
 	}
 	if err := oprot.WriteStructEnd(); err != nil {
-		return fmt.Errorf("%T write struct stop error: %s", err)
+		return fmt.Errorf("%T write struct stop error: %s", p, err)
 	}
 	return nil
 }
@@ -725,7 +722,7 @@ func (p *GetTimestampResult) Read(iprot thrift.TProtocol) error {
 
 func (p *GetTimestampResult) readField0(iprot thrift.TProtocol) error {
 	if v, err := iprot.ReadI64(); err != nil {
-		return fmt.Errorf("error reading field 0: %s")
+		return fmt.Errorf("error reading field 0: %s", err)
 	} else {
 		p.Success = v
 	}
@@ -743,10 +740,10 @@ func (p *GetTimestampResult) Write(oprot thrift.TProtocol) error {
 		}
 	}
 	if err := oprot.WriteFieldStop(); err != nil {
-		return fmt.Errorf("%T write field stop error: %s", err)
+		return fmt.Errorf("%T write field stop error: %s", p, err)
 	}
 	if err := oprot.WriteStructEnd(); err != nil {
-		return fmt.Errorf("%T write struct stop error: %s", err)
+		return fmt.Errorf("%T write struct stop error: %s", p, err)
 	}
 	return nil
 }
@@ -756,7 +753,7 @@ func (p *GetTimestampResult) writeField0(oprot thrift.TProtocol) (err error) {
 		return fmt.Errorf("%T write field begin error 0:success: %s", p, err)
 	}
 	if err := oprot.WriteI64(int64(p.Success)); err != nil {
-		return fmt.Errorf("%T.success (0) field write error: %s", p)
+		return fmt.Errorf("%T.success (0) field write error: %s", p, err)
 	}
 	if err := oprot.WriteFieldEnd(); err != nil {
 		return fmt.Errorf("%T write field end error 0:success: %s", p, err)
@@ -813,7 +810,7 @@ func (p *GetIdArgs) Read(iprot thrift.TProtocol) error {
 
 func (p *GetIdArgs) readField1(iprot thrift.TProtocol) error {
 	if v, err := iprot.ReadString(); err != nil {
-		return fmt.Errorf("error reading field 1: %s")
+		return fmt.Errorf("error reading field 1: %s", err)
 	} else {
 		p.Useragent = v
 	}
@@ -828,10 +825,10 @@ func (p *GetIdArgs) Write(oprot thrift.TProtocol) error {
 		return err
 	}
 	if err := oprot.WriteFieldStop(); err != nil {
-		return fmt.Errorf("%T write field stop error: %s", err)
+		return fmt.Errorf("%T write field stop error: %s", p, err)
 	}
 	if err := oprot.WriteStructEnd(); err != nil {
-		return fmt.Errorf("%T write struct stop error: %s", err)
+		return fmt.Errorf("%T write struct stop error: %s", p, err)
 	}
 	return nil
 }
@@ -841,7 +838,7 @@ func (p *GetIdArgs) writeField1(oprot thrift.TProtocol) (err error) {
 		return fmt.Errorf("%T write field begin error 1:useragent: %s", p, err)
 	}
 	if err := oprot.WriteString(string(p.Useragent)); err != nil {
-		return fmt.Errorf("%T.useragent (1) field write error: %s", p)
+		return fmt.Errorf("%T.useragent (1) field write error: %s", p, err)
 	}
 	if err := oprot.WriteFieldEnd(); err != nil {
 		return fmt.Errorf("%T write field end error 1:useragent: %s", p, err)
@@ -898,7 +895,7 @@ func (p *GetIdResult) Read(iprot thrift.TProtocol) error {
 
 func (p *GetIdResult) readField0(iprot thrift.TProtocol) error {
 	if v, err := iprot.ReadI64(); err != nil {
-		return fmt.Errorf("error reading field 0: %s")
+		return fmt.Errorf("error reading field 0: %s", err)
 	} else {
 		p.Success = v
 	}
@@ -916,10 +913,10 @@ func (p *GetIdResult) Write(oprot thrift.TProtocol) error {
 		}
 	}
 	if err := oprot.WriteFieldStop(); err != nil {
-		return fmt.Errorf("%T write field stop error: %s", err)
+		return fmt.Errorf("%T write field stop error: %s", p, err)
 	}
 	if err := oprot.WriteStructEnd(); err != nil {
-		return fmt.Errorf("%T write struct stop error: %s", err)
+		return fmt.Errorf("%T write struct stop error: %s", p, err)
 	}
 	return nil
 }
@@ -929,7 +926,7 @@ func (p *GetIdResult) writeField0(oprot thrift.TProtocol) (err error) {
 		return fmt.Errorf("%T write field begin error 0:success: %s", p, err)
 	}
 	if err := oprot.WriteI64(int64(p.Success)); err != nil {
-		return fmt.Errorf("%T.success (0) field write error: %s", p)
+		return fmt.Errorf("%T.success (0) field write error: %s", p, err)
 	}
 	if err := oprot.WriteFieldEnd(); err != nil {
 		return fmt.Errorf("%T write field end error 0:success: %s", p, err)
@@ -978,10 +975,10 @@ func (p *GetDatacenterIdArgs) Write(oprot thrift.TProtocol) error {
 		return fmt.Errorf("%T write struct begin error: %s", p, err)
 	}
 	if err := oprot.WriteFieldStop(); err != nil {
-		return fmt.Errorf("%T write field stop error: %s", err)
+		return fmt.Errorf("%T write field stop error: %s", p, err)
 	}
 	if err := oprot.WriteStructEnd(); err != nil {
-		return fmt.Errorf("%T write struct stop error: %s", err)
+		return fmt.Errorf("%T write struct stop error: %s", p, err)
 	}
 	return nil
 }
@@ -1035,7 +1032,7 @@ func (p *GetDatacenterIdResult) Read(iprot thrift.TProtocol) error {
 
 func (p *GetDatacenterIdResult) readField0(iprot thrift.TProtocol) error {
 	if v, err := iprot.ReadI64(); err != nil {
-		return fmt.Errorf("error reading field 0: %s")
+		return fmt.Errorf("error reading field 0: %s", err)
 	} else {
 		p.Success = v
 	}
@@ -1053,10 +1050,10 @@ func (p *GetDatacenterIdResult) Write(oprot thrift.TProtocol) error {
 		}
 	}
 	if err := oprot.WriteFieldStop(); err != nil {
-		return fmt.Errorf("%T write field stop error: %s", err)
+		return fmt.Errorf("%T write field stop error: %s", p, err)
 	}
 	if err := oprot.WriteStructEnd(); err != nil {
-		return fmt.Errorf("%T write struct stop error: %s", err)
+		return fmt.Errorf("%T write struct stop error: %s", p, err)
 	}
 	return nil
 }
@@ -1066,7 +1063,7 @@ func (p *GetDatacenterIdResult) writeField0(oprot thrift.TProtocol) (err error) 
 		return fmt.Errorf("%T write field begin error 0:success: %s", p, err)
 	}
 	if err := oprot.WriteI64(int64(p.Success)); err != nil {
-		return fmt.Errorf("%T.success (0) field write error: %s", p)
+		return fmt.Errorf("%T.success (0) field write error: %s", p, err)
 	}
 	if err := oprot.WriteFieldEnd(); err != nil {
 		return fmt.Errorf("%T write field end error 0:success: %s", p, err)

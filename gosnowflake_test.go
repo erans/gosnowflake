@@ -1,22 +1,26 @@
 package main
 
 import (
-	"fmt"
 	"github.com/erans/gosnowflake/idworker"
-	"github.com/stretchrcom/testify/assert"
 	"testing"
 	"time"
 )
 
 func TestNewIdWorker(t *testing.T) {
 	worker, err := idworker.NewIdWorker(1, 1)
-	assert.Nil(t, err)
+	if err != nil {
+		t.Fatal(err)
+	}
 
 	id1, err := worker.Next()
-	assert.Nil(t, err)
+	if err != nil {
+		t.Fatal(err)
+	}
 
 	id2, err := worker.Next()
-	assert.Nil(t, err)
+	if err != nil {
+		t.Fatal(err)
+	}
 
 	if id1 > id2 {
 		t.Errorf("id2 %v is smaller then previous one %v", id2, id1)
@@ -25,7 +29,9 @@ func TestNewIdWorker(t *testing.T) {
 
 func TestDuplicateKeys(t *testing.T) {
 	worker, err := idworker.NewIdWorker(1, 1)
-	assert.Nil(t, err)
+	if err != nil {
+		t.Fatal(err)
+	}
 
 	const MAXIDS = 100000
 
@@ -35,7 +41,9 @@ func TestDuplicateKeys(t *testing.T) {
 
 	for i := 0; i < MAXIDS; i++ {
 		id, err := worker.Next()
-		assert.Nil(t, err)
+		if err != nil {
+			t.Fatal(err)
+		}
 
 		ids[i] = id
 	}
@@ -58,10 +66,8 @@ func BenchmarkIdWorker(b *testing.B) {
 	if err == nil {
 		b.ResetTimer()
 		for i := 0; i < b.N; i++ {
-			id, err := worker.Next()
-			if err == nil {
-				fmt.Sprintf("%d", id)
-			} else {
+			_, err := worker.Next()
+			if err != nil {
 				b.Errorf("Failed to create id")
 			}
 		}
